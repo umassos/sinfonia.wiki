@@ -52,6 +52,34 @@ After this command, Helm will run the scripts to launch the *helloworld* app, wh
 kubectl get pods -o wide
 ```
 
+1. Forward Kubernetes port to host machine
+
+In a production environment, Kubernetes pods talk to each other via Wireguard (?) or HTTP requests. However, one can interact with a pod via port forwarding to host machine.
+
+Get Pod name (replace [app name] with helloworld):
+```
+export POD_NAME=$(kubectl get pods --namespace default -l "app.kubernetes.io/name=[app name],app.kubernetes.io/instance=[app name]" -o jsonpath="{.items[0].metadata.name}")
+```
+
+Get Pod internal port:
+```
+export CONTAINER_PORT=$(kubectl get pod --namespace default $POD_NAME -o jsonpath="{.spec.containers[0].ports[0].containerPort}")
+```
+
+(Trick: echo (print) out these env vars to see what is happening)
+
+Forward port to host machine. Here, we are connecting localhost:8080 (replace as needed) to the Pod internal service:
+```
+kubectl --namespace default port-forward $POD_NAME 8080:$CONTAINER_PORT
+```
+
+The previous command launches a daemon to listen to requests to localhost:8080 and transfer them to the Pod internal service. This will freeze up the CLI. A trick is to run this command in the background as follows:
+```
+kubectl --namespace default port-forward $POD_NAME 8080:$CONTAINER_PORT &
+```
+
+Get 
+
 ## Uninstall Helm chart
 
 To down a Helm chart, first acquire the chart name with the following command:
