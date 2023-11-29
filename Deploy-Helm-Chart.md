@@ -86,3 +86,8 @@ To down a Helm chart, first acquire the chart name with the following command:
 ```
 helm list
 ```
+
+After the chart name is acquired, run the following command to uninstall it:
+```
+helm uninstall [chart name]
+```
