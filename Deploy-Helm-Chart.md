@@ -36,7 +36,7 @@ Windows (Scoop):
 scoop install helm
 ```
 
-## Install Helm Chart
+## Deploy Helm Chart
 
 Sinfonia provides default Helm charts for testing, data visualization, and tier deployments. The following tutorial relates to the *helloworld* chart, but the steps applies for any Helm charts.
 
