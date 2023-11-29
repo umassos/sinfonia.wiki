@@ -1,5 +1,9 @@
 # Deploy Helm Chart
 
+## Quick explainer
+
+Helm Chart is a framework to streamline the deployment of Kubernetes applications (think Dockerfile for Docker).
+
 ## Prerequisite
 
 ### Install Helm
@@ -30,4 +34,27 @@ choco install kubernetes-helm
 Windows (Scoop):
 '''
 scoop install helm
+'''
+
+## Install Helm Chart
+
+Sinfonia provides default Helm charts for testing, data visualization, and tier deployments. The following tutorial relates to the *helloworld* chart, but the steps applies for any Helm charts.
+
+The Sinfonia codebase provides Helm Charts in the folder charts/
+
+1. Spin up Helm chart: 
+''' 
+helm install [chart name] charts/helloworld
+'''
+
+After this command, Helm will run the scripts to launch the *helloworld* app, which is a Django backend. To check that the app is launched, run the following command,
+'''
+kubectl get pods -o wide
+'''
+
+## Uninstall Helm chart
+
+To down a Helm chart, first acquire the chart name with the following command:
+'''
+helm list
 '''
