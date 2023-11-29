@@ -68,7 +68,7 @@ export CONTAINER_PORT=$(kubectl get pod --namespace default $POD_NAME -o jsonpat
 
 (Trick: echo (print) out these env vars to see what is happening)
 
-Forward port to host machine. Here, we are connecting localhost:8080 (replace as needed) to the Pod internal service:
+Forward port to host machine. Here, we are connecting localhost:8080 (replace as needed) to the pod internal service:
 ```
 kubectl --namespace default port-forward $POD_NAME 8080:$CONTAINER_PORT
 ```
@@ -78,7 +78,7 @@ The previous command launches a daemon to listen to requests to localhost:8080 a
 kubectl --namespace default port-forward $POD_NAME 8080:$CONTAINER_PORT &
 ```
 
-Get 
+Now, one can make curl requests via localhost:8080 to interact with the Helm chart application.s
 
 ## Uninstall Helm chart
 
