@@ -83,7 +83,7 @@ The previous command launches a daemon to listen to requests to localhost:8080 a
 kubectl --namespace default port-forward $POD_NAME 8080:$CONTAINER_PORT &
 ```
 
-Now, one can make curl requests via localhost:8080 to interact with the Helm chart application.s
+The provided Sinfonia Helm charts communicate via WebSocket so one cannot simply uses curl requests. One way to interact with the WebSocket service is to write a WebSocket client script:
 
 ## Uninstall Helm chart
 
