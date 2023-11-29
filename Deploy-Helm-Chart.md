@@ -6,7 +6,7 @@ Helm Chart is a framework to streamline the deployment of Kubernetes application
 
 ## Prerequisite
 
-### Install Helm
+### Install Helm binary
 
 Follow link https://helm.sh/docs/intro/install/ to install Helm.
 
